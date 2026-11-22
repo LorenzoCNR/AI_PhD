@@ -121,12 +121,30 @@ class SoftResult:
 
 def evaluate_soft(z, batch, specs, version='soft_v1_stable', scales=None,
                   temperature=.1, metadata_temperature=.5, candidate_mask=None, empty_rows='error',
-                  allow_full_recording_scales=False):
+                  allow_full_recording_scales=False, *, mode='behavior', anchor_indices=None,
+                  time_offset=10, time_sigma=2.):
     """Return loss and diagnostic distributions without changing the encoder."""
     if version not in ('soft_v1_frozen', 'soft_v1_stable'):
         raise ValueError("unknown soft version")
     if z.ndim != 2 or not len(z) or not torch.isfinite(z).all():
         raise ValueError("z must be finite nonempty NxD")
+    if mode in ('time_soft', 'time_behavior_soft'):
+        if version != 'soft_v1_stable' or candidate_mask is not None:
+            raise ValueError("time_soft uses stable Soft with only self excluded from P")
+        behavior_scale = None
+        if mode == 'time_behavior_soft':
+            expected = [dict(key='behavior', geometry='euclidean', weight=1.)]
+            valid_scopes = ('train', 'full_recording') if allow_full_recording_scales else ('train',)
+            if (list(specs) != expected or scales is None or scales.get('specs') != expected
+                    or scales.get('split') not in valid_scopes):
+                raise ValueError('time_behavior_soft requires the original Position + Direction scale')
+            behavior_scale = float(scales['scales'][0]['scale'])
+            _positive(behavior_scale, 'behavior scale')
+            _positive(metadata_temperature, 'metadata_temperature')
+        return _evaluate_time_soft(z, batch, anchor_indices, temperature, time_offset, time_sigma,
+                                   behavior_scale=behavior_scale, metadata_temperature=metadata_temperature)
+    if mode != 'behavior' or anchor_indices is not None:
+        raise ValueError("unknown mode or anchors supplied to behavior mode")
     if _validate(batch, specs) != len(z):
         raise ValueError("metadata and embedding cardinality mismatch")
     _positive(temperature, 'temperature'); _positive(metadata_temperature, 'metadata_temperature')
@@ -185,6 +203,52 @@ def evaluate_soft(z, batch, specs, version='soft_v1_stable', scales=None,
         if not torch.isfinite(loss):
             raise FloatingPointError("nonfinite stable soft loss")
     return SoftResult(loss,Q,P,W,log_W,valid,mask,device_batch.get('trial_id'))
+
+
+def validate_time_soft_parameters(time_offset, time_sigma):
+    if not isinstance(time_offset, int) or isinstance(time_offset, bool) or time_offset < 1:
+        raise ValueError("time_offset must be a positive integer number of bins")
+    _positive(time_sigma, 'time_sigma')
+
+
+def _evaluate_time_soft(z, batch, anchor_indices, temperature, time_offset, time_sigma, *,
+                        behavior_scale=None, metadata_temperature=.5):
+    validate_time_soft_parameters(time_offset, time_sigma)
+    _positive(temperature, 'temperature')
+    time_id, trial_id = (batch[key].detach().to(z.device) for key in ('time_id', 'trial_id'))
+    for field in (time_id, trial_id):
+        if field.shape != (len(z),) or field.dtype != torch.long:
+            raise ValueError("time_soft requires int64 time_id and trial_id per candidate")
+    candidates = torch.arange(len(z), device=z.device)
+    anchors = candidates if anchor_indices is None else anchor_indices.to(z.device)
+    if (anchors.ndim != 1 or anchors.dtype != torch.long or not len(anchors)
+            or torch.any((anchors < 0) | (anchors >= len(z)))):
+        raise ValueError("anchor_indices must be nonempty valid candidate indices")
+
+    mask = anchors[:, None] != candidates[None, :]
+    same_trial = trial_id[anchors, None] == trial_id[None, :]
+    residual = time_id[None, :] - time_id[anchors, None] - time_offset
+    positive_mask = mask & same_trial
+    valid = (positive_mask & (residual == 0)).any(dim=1)
+    if not valid.all():
+        raise ValueError("every time_soft anchor needs the exact offset in its own trial")
+    log_W = -0.5 * (residual.to(z.dtype) / time_sigma).square()
+    log_W = log_W.masked_fill(residual == 0, 0).masked_fill(~positive_mask, -torch.inf)
+    Q = F.softmax(log_W, dim=1)
+    if behavior_scale is not None:
+        behavior = batch['behavior'].detach().to(device=z.device, dtype=z.dtype)
+        if behavior.shape != (len(z), 3) or not torch.isfinite(behavior).all():
+            raise ValueError('behavior must contain position, right and left per candidate')
+        distance = torch.cdist(behavior[anchors], behavior, p=2) / behavior_scale
+        log_behavior = (-distance / metadata_temperature).masked_fill(~mask, -torch.inf)
+        Q = 0.5 * Q + 0.5 * F.softmax(log_behavior, dim=1)
+        # The mixture has no single unnormalized kernel.
+        log_W = Q.log()
+    logits = legacy_infonce.pairwise_cosine_logits(z, temperature, anchor_indices=anchors)
+    log_P = F.log_softmax(logits.masked_fill(~mask, -torch.inf), dim=1)
+    loss = -(Q * log_P.masked_fill(~mask, 0)).sum(dim=1).mean()
+    return SoftResult(loss, Q, log_P.exp(), log_W.exp(), log_W, valid, mask,
+                      trial_id if anchor_indices is None else None)
 
 
 def soft_v1_frozen(z, batch, specs, **kwargs):

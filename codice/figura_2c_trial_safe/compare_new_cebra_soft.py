@@ -1,4 +1,4 @@
-"""Compare new-sampler CEBRA embeddings with the existing Soft Figure 2c fits.
+"""Compare CEBRA embeddings with the existing Soft Figure 2c fits.
 
 No models are fit here. Split plots/decoding use the original train/valid/test
 supports; full-recording plots are descriptive.
@@ -161,7 +161,7 @@ def embedding_panels(scope: str, rat: str, support: str, loaded: dict, output: P
                 ax.set_zlabel("Embedding 3")
                 ax.tick_params(labelsize=8, pad=1)
         support_label = "held-out test" if support == "test" else support
-        fig.suptitle(f"{rat.capitalize()} — {scope}, {support_label}: new CEBRA vs Soft", y=0.97)
+        fig.suptitle(f"{rat.capitalize()} — {scope}, {support_label}: CEBRA vs Soft", y=0.97)
         fig.subplots_adjust(left=0.02, right=0.87, top=0.87, bottom=0.06, wspace=0.08, hspace=0.40)
         if color_by == "position":
             bar = fig.colorbar(colorbar_mappable, cax=fig.add_axes([0.90, 0.22, 0.018, 0.55]))
@@ -397,9 +397,9 @@ def main(argv=None):
             print(f"COMPLETE {scope} {rat}", flush=True)
     index = OUTPUT_ROOT / "COMPARISON_INDEX.md"
     lines = [
-        "# Confronti 2c: CEBRA nuovo sampler vs Soft",
+        "# Confronti 2c: CEBRA vs Soft",
         "",
-        "CEBRA uses the completed trial-safe time_delta fits. Soft CNN and Soft Transformer reuse the existing fits; no Soft model was retrained.",
+        "CEBRA uses the sampler documented in each fit manifest. Soft CNN and Soft Transformer reuse the existing fits; no Soft model was retrained.",
         "",
         "Split embeddings show train and test; decoding fits on train, selects k on validation, and reports held-out test. Full embeddings are descriptive. Loss panels use independent scales because objectives differ. CKA measures geometry on source-aligned embeddings, not performance.",
         "",

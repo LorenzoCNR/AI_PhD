@@ -4,11 +4,12 @@ import torch
 import torch.nn.functional as F
 
 
-def pairwise_cosine_logits(z, temperature=0.1):
+def pairwise_cosine_logits(z, temperature=0.1, *, anchor_indices=None):
     if temperature <= 0:
         raise ValueError("temperature must be positive")
     z = F.normalize(z, dim=-1)
-    return z @ z.T / temperature
+    reference = z if anchor_indices is None else z[anchor_indices]
+    return reference @ z.T / temperature
 
 
 def supervised_infonce_loss(z, labels, temperature=0.1):

@@ -142,10 +142,17 @@ def main() -> None:
     parser.add_argument("--input-root", type=Path, default=INPUT_ROOT)
     parser.add_argument("--output-root", type=Path, default=OUTPUT_ROOT)
     parser.add_argument("--max-new-fits", type=int, default=None)
+    parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS),
+                        help="Explicit seed list; defaults to the original 42-47 campaign")
+    parser.add_argument("--campaign-label", default="rat_paper_fig1e_ed4_6seed_v1",
+                        help="Provenance label for this invocation")
     args = parser.parse_args()
 
     INPUT_ROOT = args.input_root.resolve()
     OUTPUT_ROOT = args.output_root.resolve()
+    selected_seeds = tuple(args.seeds)
+    if not selected_seeds or len(set(selected_seeds)) != len(selected_seeds):
+        parser.error("--seeds must contain at least one unique seed")
     inventory = input_inventory()
     index_arrays = {}
     for index_type in ("source", "trial"):
@@ -153,11 +160,11 @@ def main() -> None:
         for key, values in records.items():
             array_key = f"{key.replace('/', '__')}__{index_type}_id"
             index_arrays[array_key] = values
-    grid = [(rat, fold, seed) for seed in SEEDS for fold in pivae.FOLDS for rat in pivae.RATS]
+    grid = [(rat, fold, seed) for seed in selected_seeds for fold in pivae.FOLDS for rat in pivae.RATS]
     existing = {(rat, fold, seed): completed_run(rat, fold, seed) for rat, fold, seed in grid}
     todo = [item for item in grid if existing[item] is None]
     print(json.dumps({
-        "campaign": "rat_paper_fig1e_ed4_6seed_v1",
+        "campaign": args.campaign_label,
         "method": "conv-piVAE",
         "status": "dry_run" if args.dry_run else "ready_to_execute",
         "planned_fits": len(grid),
@@ -165,7 +172,7 @@ def main() -> None:
         "remaining_fits": len(todo),
         "rats": list(pivae.RATS),
         "folds": list(pivae.FOLDS),
-        "seeds": list(SEEDS),
+        "seeds": list(selected_seeds),
         "epochs": EPOCHS,
         "latent_dim": 2,
         "batch_size": 200,
@@ -186,7 +193,7 @@ def main() -> None:
     else:
         np.savez_compressed(split_index_path, **index_arrays)
         atomic_json(OUTPUT_ROOT / "SPLIT_INDEX_MANIFEST.json", {
-            "campaign": "rat_paper_fig1e_ed4_6seed_v1",
+            "campaign": args.campaign_label,
             "method": "conv-piVAE",
             "source_manifest_sha256": inventory["manifest_sha256"],
             "artifact": split_index_path.name,
@@ -203,7 +210,7 @@ def main() -> None:
 
     state_path = OUTPUT_ROOT / "CAMPAIGN_STATE.json"
     state = {
-        "campaign": "rat_paper_fig1e_ed4_6seed_v1",
+        "campaign": args.campaign_label,
         "method": "conv-piVAE",
         "status": "running",
         "started_utc": datetime.now(timezone.utc).isoformat(),

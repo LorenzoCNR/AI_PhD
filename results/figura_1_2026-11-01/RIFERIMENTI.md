@@ -2,6 +2,12 @@
 
 Radice: `results/figura_1_2026-11-01/`. Le figure sono in `plot/<lettera>/<ratto>/`; metriche, embedding intermedi e provenienza sono in `processo/`.
 
+## Ripresa del 16 novembre 2026: Figura 1D Soft
+
+La selezione corrente Soft mostra soltanto CNN e Transformer supervisionati da Position + Direction, dai fit full-recording nativi 3D seed 42 gia salvati. Output per tutti e quattro i ratti: `plot/d/<Rat>/FIGURE_1D_<RAT>_SOFT_BEHAVIOR_ONLY.png/.pdf`. Indice e specifiche: [FIGURE_1D_CURRENT.md](FIGURE_1D_CURRENT.md); manifest: `processo/provenienza/d/<Rat>/SOFT_BEHAVIOR_ONLY_PROVENANCE.json`.
+
+I precedenti file `_SOFT` a sei condizioni e gli HTML restano una versione storica. I pannelli Paper non sono stati rigenerati. La nuova visualizzazione e descrittiva, non held-out; conserva le maschere originali e non attribuisce ai fit la correzione trial-safe della 2C.
+
 ## Pannelli
 
 - `plot/c/`: riepilogo descrittivo dei dati dei quattro ratti; codice `cebra_replica/rat_figure_gap_closure_analysis.py`.
