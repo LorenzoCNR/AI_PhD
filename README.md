@@ -1,6 +1,6 @@
 # AI_PhD — reproduction guide
 
-This repository contains the project-specific code and protocol for reproducing selected rat and monkey experiments from the CEBRA paper. Start with the [project audit](AUDIT_PROGETTO.md) for the current methods, sampling protocols, results and remaining work, and the [figure gallery](results/PAPER_FIGURE_DELIVERY/README.md) for the selected PNGs.
+This repository contains the project-specific code and protocol for reproducing selected rat and monkey experiments from the CEBRA paper. The [figure gallery](results/PAPER_FIGURE_DELIVERY/README.md) contains selected PNGs.
 
 ## What belongs in Git
 

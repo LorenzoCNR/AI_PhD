@@ -1,6 +1,6 @@
 # Figure — indice corrente
 
-Per i PNG selezionati su GitHub aprire la [galleria](PAPER_FIGURE_DELIVERY/README.md). Il [report del progetto](../AUDIT_PROGETTO.md) distingue pannelli correnti, protocolli e lavoro mancante.
+Per i PNG selezionati su GitHub aprire la [galleria](PAPER_FIGURE_DELIVERY/README.md).
 
 | Pannello | Percorso nella copia locale |
 |---|---|

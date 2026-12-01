@@ -1,6 +1,6 @@
 # Galleria delle figure
 
-[AUDIT_PROGETTO.md](../../AUDIT_PROGETTO.md) descrive dati, campionamento, loss, risultati e attività aperte. I PNG qui sotto sono copie per consultazione. Le sorgenti ad alta risoluzione e i PDF restano nella copia di lavoro, ai percorsi indicati nell'audit.
+I PNG qui sotto sono copie per consultazione. Le sorgenti ad alta risoluzione e i PDF restano nella copia di lavoro.
 
 | Pannello | PNG correnti |
 |---|---|
