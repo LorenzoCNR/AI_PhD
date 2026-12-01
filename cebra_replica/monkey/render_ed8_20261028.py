@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'results/figura_ext_8_2026-10-28'
+OUT = ROOT / 'results/figura_3/ext8/storico_2026-10-28'
 DATA = ROOT / 'results/monkey_extended8_paper_v1'
 SCORES = ROOT / 'results/PAPER_FIGURE_DELIVERY/Extended_Data/ED8/ED8_AP_DECODING_SEEDS.csv'
 

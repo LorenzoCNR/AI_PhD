@@ -19,7 +19,7 @@ Balanced accuracy del decoder di direzione su test held-out, media e deviazione 
 
 I fit split usano train per l'addestramento, validation per selezionare k e test held-out per la valutazione. I fit full sono descrittivi e non sono stime test. Le differenze sono descrittive (due ratti, un seed/split) e non supportano inferenza statistica. Un decoder sopra chance sugli embedding shuffled misura la direzione reale ancora leggibile dalle feature e non dimostra da solo leakage.
 
-Il codice dedicato e in `codice/figura_2c_trial_safe/`. L'audit dettagliato, tutte le tabelle, i plot, gli embedding e i fit restano negli output locali `results/figura_2_2026-10-28/2c/2c_cebra_continuous_trial_safe/`; i fit e gli embedding sono esclusi dal repository secondo la policy qui documentata.
+Il codice dedicato e in `codice/figura_2c_trial_safe/`. L'audit dettagliato, tutte le tabelle, i plot, gli embedding e i fit restano negli output locali `results/figura_2/storico_2026-10-28/2c/2c_cebra_continuous_trial_safe/`; i fit e gli embedding sono esclusi dal repository secondo la policy qui documentata.
 
 ## Evidenza originale
 

@@ -127,10 +127,12 @@ class TimeSoftSampler:
 
 def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, time_sigma=2.,
         checkpoint_path, checkpoint_every=500, architecture='cnn', mode='time_soft',
-        metadata_temperature=.5, scope='split', checkpoint_steps=()):
+        metadata_temperature=.5, scope='split', checkpoint_steps=(), embedding_dim=3):
     """Train the original Figure 2C encoder on the supplied timestamps and spikes."""
     if min(steps, batch_size, checkpoint_every) < 1:
         raise ValueError('steps, batch_size and checkpoint_every must be positive')
+    if not isinstance(embedding_dim, int) or isinstance(embedding_dim, bool) or embedding_dim < 1:
+        raise ValueError('embedding_dim must be a positive integer')
     if mode not in ('time_soft', 'time_behavior_soft') or scope not in ('split', 'full'):
         raise ValueError('invalid Soft mode or data scope')
     if any(not isinstance(step, int) or not 1 <= step <= steps for step in checkpoint_steps):
@@ -153,7 +155,7 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
     else:
         raise ValueError("architecture must be 'cnn' or 'transformer'")
     config = dict(mode=mode, time_offset=time_offset, time_sigma=float(time_sigma),
-                  architecture=architecture, embedding_dim=3, **encoder_config,
+                  architecture=architecture, embedding_dim=embedding_dim, **encoder_config,
                   n_features=train['windows'].shape[-1], temperature=TEMPERATURE, batch_size=batch_size,
                   optimizer='Adam', learning_rate=LEARNING_RATE, seed=seed, device=str(device),
                   torch_version=str(torch.__version__),
@@ -171,7 +173,7 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
                                   for step, path in milestones.items()):
         raise ValueError('a requested checkpoint predates the current state and is unavailable')
     torch.manual_seed(seed)
-    model = soft_trial_safe.make_model(architecture, config['n_features'], 3, device)
+    model = soft_trial_safe.make_model(architecture, config['n_features'], embedding_dim, device)
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
     generator = torch.Generator(device='cpu').manual_seed(seed)
     start, losses = 0, []
@@ -209,7 +211,7 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
     return model, config, losses, len(sampler.eligible)
 
 
-def export(model, prepared, path):
+def export(model, prepared, path, *, metadata=None):
     model.eval()
     device = next(model.parameters()).device
     with torch.inference_mode():
@@ -218,7 +220,7 @@ def export(model, prepared, path):
     temporary = path.with_suffix('.partial.npz')
     np.savez_compressed(temporary, embedding=embedding.numpy(),
                         embedding_unit=F.normalize(embedding, dim=1).numpy(),
-                        **{key: prepared[key].numpy() for key in ROW_FIELDS})
+                        **{key: prepared[key].numpy() for key in ROW_FIELDS}, **(metadata or {}))
     temporary.replace(path)
 
 

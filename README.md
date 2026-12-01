@@ -1,6 +1,6 @@
 # AI_PhD — reproduction guide
 
-This repository contains the project-specific code and protocol for reproducing selected rat and monkey experiments from the CEBRA paper. It is organized around runnable Python scripts, not notebooks; there are currently no project `.ipynb` notebooks.
+This repository contains the project-specific code and protocol for reproducing selected rat and monkey experiments from the CEBRA paper. Start with the [project audit](AUDIT_PROGETTO.md) for the current methods, sampling protocols, results and remaining work, and the [figure gallery](results/PAPER_FIGURE_DELIVERY/README.md) for the selected PNGs.
 
 ## What belongs in Git
 
@@ -8,7 +8,7 @@ This repository contains the project-specific code and protocol for reproducing 
 - `RAT_REPLICATION_PLAN.md`: the rat protocol and comparison decisions.
 - `README.md`: this user and maintainer guide.
 
-The large or separately maintained material stays local and is intentionally ignored by Git: upstream checkouts (`CEBRA/`, `SoftCLT/`, `CPC_audio_reference/`), raw datasets (`data/`), all generated experiment outputs (`results/`), and the local reference-library folder (`Ref Bib/`). Ignoring these paths does not delete or move them. The `results/` folder is deliberately not being selected for publication yet; we can curate it separately later.
+The large or separately maintained material stays local and is intentionally ignored by Git: upstream checkouts (`CEBRA/`, `SoftCLT/`, `CPC_audio_reference/`), raw datasets (`data/`), individual experiment outputs and the local reference library. Selected figures and summaries live in `results/PAPER_FIGURE_DELIVERY/`.
 
 ## Start here: map an action to code
 

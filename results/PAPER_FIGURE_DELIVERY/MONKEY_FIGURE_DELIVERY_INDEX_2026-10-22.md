@@ -1,6 +1,6 @@
 # Current artifact map (updated 2026-11-02)
 
-The dated figure folders under `results/` are the current rendered local outputs. Figure 3 is in `results/figura_3_2026-10-29/`; Extended Data 8 is in `results/figura_ext_8_2026-10-29/`. The 22 paper-reference ED8 panels remain in `PAPER_FIGURE_DELIVERY/Extended_Data/ED8/`.
+The dated figure folders under `results/` are the current rendered local outputs. Figure 3 is in `results/figura_3_2026-10-29/`; Extended Data 8 is in `results/figura_3/ext8/storico_2026-10-29/`. The 22 paper-reference ED8 panels remain in `PAPER_FIGURE_DELIVERY/Extended_Data/ED8/`.
 
 The old rendered Figure 3 exports formerly listed below were superseded and moved to the Windows Recycle Bin on 2026-11-02. This file is retained as historical provenance, not as a current file inventory. See `results/RESULTS_CLEANUP_LOG_20261102.csv` for the exact cleanup manifest.
 
@@ -11,8 +11,8 @@ no encoder was trained or refit by this delivery step.
 
 ## Figure 3 (paper panels)
 
-`FIGURE3A.png` through `FIGURE3H.png` are the canonical paper-style local
-replications. The panel-source map and caveats are in
+The current 3B plots are [standard](Figure_3/FIGURE3B_STANDARD.png)
+and [Soft](Figure_3/FIGURE3B_SOFT.png). The panel-source map and caveats are in
 `results/PAPER_FIGURE_DELIVERY/Figure_3/MONKEY_CURRENT_STATE_2026-10-19.md`.
 
 ## Added Soft Figure 3B-D: all active trials
@@ -22,9 +22,8 @@ embeddings; their reference plotting code does not apply a held-out-only
 filter. The Soft counterparts are now rendered over all valid active rows by
 joining the already-frozen train, validation and test embedding exports:
 
-- `Figure_3/FIGURE3B_SOFT_FULL_SAMPLE_SEED_42` through `_46`: direction-mean
-  trajectories for CNN/Transformer × time-only/behavior-only/joint, using the
-  existing 4D Soft fits and their fixed first-two-coordinate display.
+- [Figure 3B Soft](Figure_3/FIGURE3B_SOFT.png): direction-mean trajectories
+  for CNN and Transformer, with a Direction panel and a Time (+100 ms) panel per network.
 - `Figure_3/FIGURE3C_SOFT_FULL_SAMPLE_SEED_42` through `_46`: behavior-only
   XY embeddings, colored by x/y position; existing 3D Soft fits.
 - `Figure_3/FIGURE3D_SOFT_FULL_SAMPLE_SEED_42` through `_46`: time-only

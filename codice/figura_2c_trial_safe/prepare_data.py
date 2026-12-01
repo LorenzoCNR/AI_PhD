@@ -17,7 +17,7 @@ import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[2]
 OLD = PROJECT / 'results' / 'figure2c_shuffle_diagnostic_2026-11-02'
-DEFAULT_OUTPUT = PROJECT / 'results' / 'figura_2_2026-10-28' / '2c'
+DEFAULT_OUTPUT = PROJECT / 'results' / 'figura_2/storico_2026-10-28' / '2c'
 RATS = ('achilles', 'gatsby')
 SPLITS = ('train', 'valid', 'test')
 SHUFFLED = ('position_shuffled', 'direction_shuffled', 'position_direction_shuffled')

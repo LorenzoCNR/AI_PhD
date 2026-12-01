@@ -12,7 +12,7 @@ import rat_rebuild_1e_ed4_metrics as source
 import rat_render_extended_data_3_4_20261028 as renderer
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'results' / 'figura_ext_4_2026-10-28_corretto'
+OUT = ROOT / 'results' / 'figura_1/ext4/storico_2026-10-28_corretto'
 TABLES = OUT / 'calcoli'
 
 

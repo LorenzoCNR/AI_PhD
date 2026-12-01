@@ -22,7 +22,7 @@ import rat_render_figura1_saved as figure1
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 ED3 = RESULTS / "figura_ext_3_2026-10-28"
-ED4 = RESULTS / "figura_ext_4_2026-10-28"
+ED4 = RESULTS / "figura_1/ext4/storico_2026-10-28"
 METRICS = RESULTS / "rat_rebuild_20261027" / "Figure_1E_ED4"
 RATS = (("a", "achilles"), ("b", "buddy"), ("c", "cicero"), ("d", "gatsby"))
 PAPER = (
@@ -74,8 +74,8 @@ def save(fig, stem: Path) -> list[Path]:
     return paths
 
 
-def render_ed3(rat: str, panels: list, stem: Path) -> list[Path]:
-    fig, axes = plt.subplots(2, 3, figsize=(17, 10))
+def render_ed3(rat: str, panels: list, stem: Path, *, columns: int = 3) -> list[Path]:
+    fig, axes = plt.subplots(2, columns, figsize=(17, 10))
     fig.subplots_adjust(left=.06, right=.88, top=.90, bottom=.10, wspace=.35, hspace=.38)
     norm = Normalize(0, 1.6)
     for ax, panel in zip(axes.flat, panels):

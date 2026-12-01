@@ -4,7 +4,7 @@ Panels B–G are full-sample descriptive views, not held-out plots. For Soft, th
 
 ## CEBRA
 
-- `FIGURE3B`: aligned six-method view. CEBRA-Behavior target: direction 1–8; CEBRA-Time: no behavior target. Other method labels are in the panel.
+- [Figure 3B standard](FIGURE3B_STANDARD.png): CEBRA Direction, CEBRA Time, one conv-piVAE, t-SNE and UMAP.
 - `FIGURE3C`: CEBRA target position X,Y; points colored by position X or Y.
 - `FIGURE3D`: CEBRA has no behavior target; position X,Y only colors the points.
 - `FIGURE3E`: separate active and passive fits, target direction 1–8; 4D fit, three latent coordinates plotted.
@@ -15,7 +15,7 @@ Panels B–G are full-sample descriptive views, not held-out plots. For Soft, th
 
 ## Soft
 
-- `FIGURE3B_SOFT_FULL_SAMPLE_SEED_*`: 4D output, plotted z1–z2; direction-averaged trajectories for CNN and Transformer under time-only, position X,Y-only, and time + position X,Y losses. All valid active rows are shown; direction is post hoc, not a loss target.
+- [Figure 3B Soft](FIGURE3B_SOFT.png): Direction and Time (+100 ms) for CNN and Transformer. Each panel shows mean trajectories by direction from a 4D fit on the full active recording.
 - `FIGURE3C_SOFT_FULL_SAMPLE_SEED_*`: 3D output; position X,Y-only loss; points colored by position X or Y.
 - `FIGURE3D_SOFT_FULL_SAMPLE_SEED_*`: 3D output; time-only loss; points colored by position X or Y for display.
 - `FIGURE3E_SOFT_FULL_SAMPLE_SEED_*`: 3D output; active-only position X,Y fit, closest available Soft analogue to the direction-trajectory panel. Direction is post hoc.

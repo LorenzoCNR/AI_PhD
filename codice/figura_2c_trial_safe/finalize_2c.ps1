@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 if (-not $ConfirmCleanup) { throw 'Operazione distruttiva non attivata: specificare -ConfirmCleanup su richiesta esplicita.' }
 
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).ProviderPath
-$figure = Join-Path $project 'results\figura_2_2026-10-28'
+$figure = Join-Path $project 'results\figura_2\storico_2026-10-28'
 $new2c = Join-Path $figure '2c'
 $rootPrefix = $project.TrimEnd('\') + '\'
 $rootPath = (Get-Item -LiteralPath $project -Force).FullName

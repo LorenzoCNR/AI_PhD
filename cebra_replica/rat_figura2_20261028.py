@@ -19,7 +19,7 @@ from matplotlib.colors import Normalize
 import rat_rebuild_1e_ed4_metrics as source
 
 ROOT=Path(__file__).resolve().parents[1]
-DEST=ROOT/'results/figura_2_2026-10-28'
+DEST=ROOT/'results/figura_2/storico_2026-10-28'
 REPRO=ROOT/'reproduction/figure2_bc'
 RATS=('achilles','buddy','cicero','gatsby')
 NORM=Normalize(0,1.6)
@@ -156,7 +156,7 @@ def figures_bc():
 
 
 def calc_2d():
-    metrics=ROOT/'results/figura_ext_4_2026-10-28/processo/metriche/calcoli/heldout_decoding_due_variabili.csv'
+    metrics=ROOT/'results/figura_1/ext4/storico_2026-10-28/processo/metriche/calcoli/heldout_decoding_due_variabili.csv'
     with metrics.open(newline='',encoding='utf-8') as f: cells=list(csv.DictReader(f))
     methods={label:(kind,variant) for label,kind,variant in source.METHODS}
     cache=DEST/'processo/metriche/d/calcoli';cache.mkdir(parents=True,exist_ok=True)

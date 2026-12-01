@@ -1,14 +1,17 @@
-# Paper figure delivery and reference material
+# Galleria delle figure
 
-The rendered local replication figures are organized in the dated figure folders under `results/`:
+[AUDIT_PROGETTO.md](../../AUDIT_PROGETTO.md) descrive dati, campionamento, loss, risultati e attività aperte. I PNG qui sotto sono copie per consultazione. Le sorgenti ad alta risoluzione e i PDF restano nella copia di lavoro, ai percorsi indicati nell'audit.
 
-- Figure 1: `figura_1_2026-11-01`
-- Figure 2: `figura_2_2026-10-28`
-- Figure 3: `figura_3_2026-10-29`
-- Extended Data 3: `figura_ext_3_2026-10-28`
-- Extended Data 4: `figura_ext_4_2026-10-28`
-- Extended Data 8: `figura_ext_8_2026-10-29`
+| Pannello | PNG correnti |
+|---|---|
+| 1D (Achille) | [Standard](Figure_1/FIGURE1D_ACHILLES_STANDARD.png) · [Soft completo](Figure_1/FIGURE1D_ACHILLES_SOFT_FULL.png) · [Soft ridotto](Figure_1/FIGURE1D_ACHILLES_SOFT_RIDOTTO.png) |
+| 1E | [Baseline](Figure_1/FIGURE1E_BASELINES.png) · [Soft](Figure_1/FIGURE1E_SOFT.png) |
+| Ext3 | [Standard e Soft per i quattro ratti](Extended_Data/ED3/) |
+| 2B | [Achille: Time e ibrido](Figure_2/FIGURE2B_ACHILLES_SOFT_TIME_HYBRID.png) |
+| 2D | [Achille](Figure_2/FIGURE2D_ACHILLES_DECODING.png) · [Buddy](Figure_2/FIGURE2D_BUDDY_DECODING.png) · [Cicero](Figure_2/FIGURE2D_CICERO_DECODING.png) · [Gatsby](Figure_2/FIGURE2D_GATSBY_DECODING.png) |
+| Ext4 | [Consistenza per i quattro ratti](Extended_Data/ED4/) |
+| 3B | [Standard con un conv-piVAE](Figure_3/FIGURE3B_STANDARD.png) · [Soft Direction e Time a 100 ms](Figure_3/FIGURE3B_SOFT.png) |
+| 3H | [Punti e mediane](Figure_3/FIGURE3H_CURRENT.png) · [Matrice](Figure_3/FIGURE3H_MATRIX.png) · [Posizione](Figure_3/FIGURE3H_POSITION.png) · [Direzione](Figure_3/FIGURE3H_DIRECTION.png) · [Attivo/passivo](Figure_3/FIGURE3H_ACTIVE_PASSIVE.png) |
+| Ext8 | [Riferimenti e consegne precedenti](Extended_Data/ED8/) |
 
-`PAPER_FIGURE_DELIVERY/Extended_Data/ED8/` retains 22 paper-reference panels. The old rendered Figure 3 exports in `PAPER_FIGURE_DELIVERY/Figure_3/` were superseded and moved to the Windows Recycle Bin on 2026-11-02; that folder now contains only surviving provenance/data artifacts. Current Figure 3 panels are in `results/figura_3_2026-10-29/`.
-
-The cleanup manifest is `results/RESULTS_CLEANUP_LOG_20261102.csv`. It records removed paths, sizes, SHA-256 hashes, reasons, and retained equivalents. Removed files remain recoverable from the Windows Recycle Bin.
+La 2C ha più versioni, tutte documentate nell'audit; la tavola finale deve ancora essere scelta. Per Ext8f il riepilogo Soft con i nuovi punteggi non è ancora incluso.

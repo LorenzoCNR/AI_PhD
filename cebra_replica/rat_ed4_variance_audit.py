@@ -182,7 +182,7 @@ def main():
     comparison.columns = ["_".join(c) for c in comparison.columns]
     comparison.reset_index().to_csv(out / "local_vs_paper.csv", index=False)
 
-    plotted = ROOT / "results/figura_ext_4_2026-10-28/processo/metriche/calcoli/ed4_plot_values_all_methods.csv"
+    plotted = ROOT / "results/figura_1/ext4/storico_2026-10-28/processo/metriche/calcoli/ed4_plot_values_all_methods.csv"
     actual = active(pd.read_csv(plotted))
     actual['metric'] = actual.metric.replace({'test_position_error_cm': 'test_position_error_m'})
     actual = actual[actual.metric.isin(METRICS)]

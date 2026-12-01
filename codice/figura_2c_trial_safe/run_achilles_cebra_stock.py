@@ -1,7 +1,7 @@
 """Run Achilles-only Figure 2c fits with the unmodified CEBRA 0.5.0 sampler.
 
 The campaign uses the existing frozen Figure 2c rows and shuffle maps, writes to
-results/figura_2_2026-10-28/2c/Achilles_CEBRA_sample, and never reads or changes
+results/figura_2/storico_2026-10-28/2c/Achilles_CEBRA_sample, and never reads or changes
 the trial-safe campaign outputs.
 """
 from __future__ import annotations

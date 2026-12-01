@@ -32,7 +32,7 @@ from .loss import evaluate_soft, fit_distance_scales
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/parameter_optimization/temperature"
-RAT_PARENT = ROOT / "results/figura_2_2026-10-28/2c"
+RAT_PARENT = ROOT / "results/figura_2/storico_2026-10-28/2c"
 SUBJECTS = ("achilles",)
 TARGETS = ("position", "direction", "position_direction")
 CONDITIONS = dict(position="Position", direction="Direction", position_direction="Position+Direction")

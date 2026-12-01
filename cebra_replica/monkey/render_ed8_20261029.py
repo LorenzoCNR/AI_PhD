@@ -25,7 +25,7 @@ from scipy.signal import savgol_filter
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results/figura_ext_8_2026-10-29"
+OUT = ROOT / "results/figura_3/ext8/storico_2026-10-29"
 CEBRA = ROOT / "results/monkey_extended8_paper_v1"
 SOFT = ROOT / "results/monkey_ed8_soft_matched_v1"
 DELIVERY = ROOT / "results/PAPER_FIGURE_DELIVERY/Extended_Data/ED8"
@@ -828,7 +828,7 @@ def main() -> None:
         "renderer_sha256": sha256(Path(__file__)),
         "training_started_or_modified": False,
         "active_ed8_output_root_read_only": str(SOFT.relative_to(ROOT)),
-        "previous_figure_folder_preserved": "results/figura_ext_8_2026-10-28",
+        "previous_figure_folder_preserved": "results/figura_3/ext8/storico_2026-10-28",
         "soft_panel_e_dimension": "32D, experimental choice; not established by the official plotting code",
         "soft_fit_temperature": {"embedding": 1.0, "metadata": 0.5},
         "soft_fits": {"planned": len(soft_plan), "hash_verified_complete": sum(row["fit_complete_and_hash_valid"] for row in soft_rows)},

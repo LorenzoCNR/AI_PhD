@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RATS = ("achilles", "buddy", "cicero", "gatsby")
 FIG1 = ROOT / "results" / "figura_1_2026-10-27" / "d"
 ED3 = ROOT / "results" / "figura_ext_3_2026-10-28"
-TSNE = ROOT / "results" / "figura_1_2026-10-29" / "d"
+TSNE = ROOT / "results" / "figura_1" / "fig1d_ext3" / "stime_condivise" / "tsne"
 EXPECTED_PARAMS = {
     "n_components": 2,
     "metric": "cosine",

@@ -32,7 +32,8 @@ def sha256(path: Path) -> str:
 
 def read(path: Path, key: str, manifest: Path, ordinal_trial_ids: bool,
          active_trial_ids: np.ndarray, trial_length: int,
-         expected_keys: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, str]:
+         expected_keys: np.ndarray, *, require_valid_context: bool = True
+         ) -> tuple[np.ndarray, np.ndarray, np.ndarray, str]:
     if not path.is_file() or not manifest.is_file():
         raise FileNotFoundError(f"Frozen local embedding missing: {path}")
     record = json.loads(manifest.read_text(encoding="utf-8"))
@@ -51,7 +52,7 @@ def read(path: Path, key: str, manifest: Path, ordinal_trial_ids: bool,
         if np.any(trial < 0) or np.any(trial >= len(active_trial_ids)):
             raise ValueError(f"Ordinal trial ID outside active-session map: {path}")
         trial = active_trial_ids[trial]
-    if not np.all(valid):
+    if require_valid_context and not np.all(valid):
         raise ValueError("Figure 3b requires complete active trials")
     keys = trial * trial_length + time
     if not np.array_equal(np.sort(keys), expected_keys):

@@ -29,6 +29,9 @@
 /Studio Per/
 /Tesi_papers/
 /dla
+/*.lnk
+/tmp/
+/audits/
 
 # Local working area: only the dedicated Figure 2c trial-safe source is published.
 /codice/*
