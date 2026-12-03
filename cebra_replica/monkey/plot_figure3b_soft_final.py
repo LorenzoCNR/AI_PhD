@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import plot_figure3b_comparison as paper_plot
+from figure3_style import add_direction_colorbar
 from plot_figure3b_paper_plus_soft_time import (
     OUTPUT, PROJECT, SOFT_100, plot_trajectories, read_soft, sha256,
 )
@@ -50,7 +51,10 @@ def main() -> None:
         False, active_ids, trial_length, expected_keys,
     )
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.3, 8.3), layout="constrained")
+    panel_height, legend_height = 8.3, .76
+    figure_height = panel_height + legend_height
+    fig, axes = plt.subplots(2, 2, figsize=(10.3, figure_height), layout="constrained")
+    fig.get_layout_engine().set(rect=(0, legend_height / figure_height, 1, panel_height / figure_height))
     sources = {}
     for row, (architecture, network) in enumerate((("cnn", "CNN"), ("transformer", "Transformer"))):
         direction_folder = SOFT_DIRECTION / architecture / f"seed_{SEED}"
@@ -82,6 +86,7 @@ def main() -> None:
             axis.set_title(f"Soft {network}\n{name}", fontsize=14, pad=5)
             sources[f"{network} {name}"] = {**source, "axes_zero_based": dims}
 
+    add_direction_colorbar(fig)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     files = [OUTPUT / f"Figure_3b_Soft.{extension}" for extension in ("png", "pdf")]
     for file in files:
@@ -97,6 +102,7 @@ def main() -> None:
         "support": {"trials": len(active_ids), "bins_per_trial": trial_length},
         "plot": "Mean trajectory per target direction in two coordinates of each 4D embedding",
         "direction": "Saved categorical fits use legacy concatenated input at trial edges",
+        "direction_colorbar_degrees": list(range(0, 360, 45)),
         "time": "Trial-safe Gaussian target at +100 ms with a 10 ms input context",
         "sources": sources,
         "output_sha256": {file.name: sha256(file) for file in files},

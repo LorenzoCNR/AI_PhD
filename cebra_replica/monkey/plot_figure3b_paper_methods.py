@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import plot_figure3b_comparison as paper_plot
+from figure3_style import add_direction_colorbar
 
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -61,7 +62,9 @@ def main() -> None:
     provenance = OUTPUT / "Figure_3b_CEBRA_and_baselines_PROVENANCE.json"
     with plt.rc_context({"figure.facecolor": "white", "axes.facecolor": "white",
                          "savefig.facecolor": "white"}):
-        figure, axes = plt.subplots(1, len(specs), figsize=(22, 5))
+        panel_height, legend_height = 5, .76
+        figure_height = panel_height + legend_height
+        figure, axes = plt.subplots(1, len(specs), figsize=(22, figure_height))
         for axis, spec, data in zip(axes, specs, loaded):
             title, _, _, _, dims, _ = spec
             embedding, direction = data[0], data[1]
@@ -102,7 +105,11 @@ def main() -> None:
             axis.set_yticks([])
             for spine in axis.spines.values():
                 spine.set_visible(False)
-        figure.subplots_adjust(left=.015, right=.99, top=.90, bottom=.04, wspace=.08)
+        figure.subplots_adjust(left=.015, right=.99,
+                               top=(legend_height + .90 * panel_height) / figure_height,
+                               bottom=(legend_height + .04 * panel_height) / figure_height,
+                               wspace=.08)
+        add_direction_colorbar(figure)
         figure.savefig(png, dpi=300, bbox_inches="tight", facecolor="white")
         figure.savefig(pdf, bbox_inches="tight", facecolor="white")
         plt.close(figure)
@@ -115,6 +122,7 @@ def main() -> None:
                               "sha256": data[3]} for spec, data in zip(specs, loaded)},
         "conv_pivae_output": "with_label_raw (q(z|x, direction) posterior mean)",
         "conv_pivae_display": "all posterior means, colored by direction; the fitted posterior is effectively time-invariant within trial, so its mean trajectory collapses to points",
+        "direction_colorbar_degrees": list(range(0, 360, 45)),
         "figures": {png.name: sha256(png), pdf.name: sha256(pdf)},
     }
     provenance.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
