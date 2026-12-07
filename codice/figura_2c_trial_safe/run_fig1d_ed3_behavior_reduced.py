@@ -99,7 +99,7 @@ def render(rat):
     targets=[]
     if rat=='achilles':
         path=layout.BASE/'figure_1d/soft/ridotto/ACHILLES';layout.draw_soft(panels,rat,path,True);targets.append(path)
-    path=layout.BASE/'figure_ext3/soft/ridotto'/rat.capitalize();layout.draw_soft(panels,rat,path,False);targets.append(path)
+    path=layout.BASE/'figure_ext3/soft/ridotto'/rat.capitalize();layout.draw_soft(panels,rat,path,True,heading='Extended Data Figure 3');targets.append(path)
     audit=ROOT/'audits/fig1d_ext3_layout_2026-11-26.json'
     data=json.loads(audit.read_text(encoding='utf-8'))
     data[rat]['soft_ridotto']={'panels':records,'outputs':[str(p.relative_to(ROOT)) for p in targets]}

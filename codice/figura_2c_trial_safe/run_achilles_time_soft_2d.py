@@ -34,14 +34,14 @@ METRICS = ('test_total_r2', 'test_position_error_m')
 DEVICE = torch.device('cuda:0')
 
 
-def prepare_folds():
+def prepare_folds(rat='achilles'):
     """Check exact dataset support against the existing local Figure 2D baseline."""
     folds, references = {}, {}
     for fold in FOLDS:
-        rows = load_official_splits(ROOT, 'achilles', fold)
+        rows = load_official_splits(ROOT, rat, fold)
         prepared = {}
         for split, data in rows.items():
-            reference = REFERENCE / f'fold_{fold}/soft_v1_stable/seed_42/{split}_embedding.npz'
+            reference = REFERENCE.parent / rat / f'fold_{fold}/soft_v1_stable/seed_42/{split}_embedding.npz'
             with np.load(reference, allow_pickle=False) as baseline:
                 np.testing.assert_array_equal(data.source_id, baseline['source_id'])
                 np.testing.assert_array_equal(data.behavior, baseline['behavior'])
@@ -82,15 +82,23 @@ def write_scores(rows):
     write_csv(OUTPUT / 'decoding_summary.csv', summaries)
 
 
-def run_cell(prepared, seed, fold, mode, architecture, method):
-    directory = OUTPUT / 'fits' / f'seed_{seed}' / mode / architecture / f'fold_{fold}'
+def cell_directory(output, seed, fold, mode, architecture):
+    return output / 'fits' / f'seed_{seed}' / mode / architecture / f'fold_{fold}'
+
+
+def read_completed_cell(directory):
+    saved = json.loads((directory / 'decoding.json').read_text(encoding='utf-8'))
+    for name, digest in saved['artifacts'].items():
+        if sha256(directory / name) != digest:
+            raise RuntimeError(f'Artifact changed: {directory / name}')
+    return saved['row']
+
+
+def run_cell(prepared, seed, fold, mode, architecture, method, *, rat='achilles', output=OUTPUT):
+    directory = cell_directory(output, seed, fold, mode, architecture)
     path = directory / 'decoding.json'
     if path.is_file():
-        saved = json.loads(path.read_text(encoding='utf-8'))
-        for name, digest in saved['artifacts'].items():
-            if sha256(directory / name) != digest:
-                raise RuntimeError(f'Artifact changed: {directory / name}')
-        return saved['row']
+        return read_completed_cell(directory)
 
     train = prepared['train']
     if mode == 'time_soft':
@@ -111,7 +119,7 @@ def run_cell(prepared, seed, fold, mode, architecture, method):
             data[split] = archive['embedding_unit'], inputs['behavior'].numpy()
         embeddings.append(export)
     k, score, r2, error = decode(*(data[split] for split in ('train', 'valid', 'test')), device=DEVICE)
-    row = dict(method=method, rat='achilles', fold=fold, seed=seed, selected_k=k,
+    row = dict(method=method, rat=rat, fold=fold, seed=seed, selected_k=k,
                validation_total_r2=score, test_total_r2=r2, test_position_error_m=error,
                **{f'{split}_rows': len(inputs['source_id']) for split, inputs in prepared.items()})
     history = directory / 'training_history.csv'

@@ -32,10 +32,19 @@ def save(fig, target):
     plt.close(fig)
 
 
-def plot(panels, rat, target, *, is_3d, paper):
-    fig = plt.figure(figsize=(17, 10), facecolor='white')
+def hide_3d_grid(ax):
+    ax.grid(False)
+    for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+        axis.pane.set_visible(False)
+
+
+def plot(panels, rat, target, *, is_3d, paper, heading=None):
+    if heading is None:
+        heading = 'Figure 1D' if is_3d else 'Extended Data Figure 3'
+    wide_gutters = paper and heading == 'Extended Data Figure 3'
+    fig = plt.figure(figsize=(18 if wide_gutters else 17, 10), facecolor='white')
     grid = fig.add_gridspec(2, 6, left=.045, right=.875, top=.87, bottom=.10,
-                            wspace=.22, hspace=.34)
+                            wspace=.52 if wide_gutters else .22, hspace=.34)
     positions = [(0, 1), (0, 3), (1, 0), (1, 2), (1, 4)] if paper else [
         (0, 1), (0, 3), (1, 1), (1, 3)]
     norm = Normalize(0, 1.6)
@@ -55,6 +64,7 @@ def plot(panels, rat, target, *, is_3d, paper):
             ax.set_zlabel('Latent 3', labelpad=2)
             ax.view_init(elev=22, azim=38)
             ax.set_box_aspect((1, 1, 1))
+            hide_3d_grid(ax)
         for axis in (ax.xaxis, ax.yaxis, *([ax.zaxis] if three else [])):
             axis.set_major_locator(MaxNLocator(4))
         ax.tick_params(labelsize=7, pad=0)
@@ -65,7 +75,6 @@ def plot(panels, rat, target, *, is_3d, paper):
         bar.ax.yaxis.set_ticks_position('left' if label == 'Left' else 'right')
         bar.ax.tick_params(labelsize=7, pad=2)
         fig.text(x + .007, .19, label, ha='center', va='top', fontsize=8)
-    heading = 'Figure 1D' if is_3d else 'Extended Data Figure 3'
     fig.suptitle(f'{rat.capitalize()} — {heading}' + ('' if paper else ' — Soft'), fontsize=13)
     save(fig, target)
 
@@ -87,7 +96,7 @@ def paper(rat):
     letter = dict(zip(RATS, 'abcd'))[rat]
     ed3 = BASE / 'figure_ext3/plot' / letter / rat.capitalize() / f'ED3_{rat.upper()}_PAPER_METHODS_PIVAE_QZX'
     plot(selected, rat, fig1, is_3d=True, paper=True)
-    plot(selected, rat, ed3, is_3d=False, paper=True)
+    plot(selected, rat, ed3, is_3d=True, paper=True, heading='Extended Data Figure 3')
     provenance = BASE / 'figure_1d/provenienza' / rat.capitalize() / 'paper_five_methods.json'
     provenance.parent.mkdir(parents=True, exist_ok=True)
     provenance.write_text(json.dumps(dict(rat=rat, fit_scope='full recording', panels=kept,

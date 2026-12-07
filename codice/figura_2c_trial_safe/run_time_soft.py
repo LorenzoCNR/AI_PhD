@@ -127,7 +127,8 @@ class TimeSoftSampler:
 
 def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, time_sigma=2.,
         checkpoint_path, checkpoint_every=500, architecture='cnn', mode='time_soft',
-        metadata_temperature=.5, scope='split', checkpoint_steps=(), embedding_dim=3):
+        metadata_temperature=.5, scope='split', checkpoint_steps=(), embedding_dim=3,
+        loss_fn=None, loss_name=None):
     """Train the original Figure 2C encoder on the supplied timestamps and spikes."""
     if min(steps, batch_size, checkpoint_every) < 1:
         raise ValueError('steps, batch_size and checkpoint_every must be positive')
@@ -137,6 +138,9 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
         raise ValueError('invalid Soft mode or data scope')
     if any(not isinstance(step, int) or not 1 <= step <= steps for step in checkpoint_steps):
         raise ValueError('checkpoint steps must be integers between 1 and the total updates')
+    if (loss_fn is None) != (loss_name is None):
+        raise ValueError('A custom loss must have a checkpoint identifier')
+    objective = evaluate_soft if loss_fn is None else loss_fn
     with_behavior = mode == 'time_behavior_soft'
     batch_fields = ('time_id', 'trial_id', 'behavior') if with_behavior else ('time_id', 'trial_id')
     specs = BEHAVIOR_SPECS if with_behavior else ()
@@ -160,6 +164,8 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
                   optimizer='Adam', learning_rate=LEARNING_RATE, seed=seed, device=str(device),
                   torch_version=str(torch.__version__),
                   data_sha256=soft_trial_safe._data_hash(train, {}))
+    if loss_name is not None:
+        config['loss_variant'] = loss_name
     if with_behavior:
         config.update(metadata_temperature=float(metadata_temperature), behavior_specs=specs,
                       behavior_scales=scales, target_weights={'time': .5, 'behavior': .5})
@@ -191,10 +197,10 @@ def fit(train, *, steps, batch_size=512, seed=42, device='cpu', time_offset=10, 
         candidates, anchors = sampler.sample(batch_size, generator)
         z = soft_trial_safe._encode(model, train['windows'][candidates].to(device))
         batch = {key: train[key][candidates] for key in batch_fields}
-        result = evaluate_soft(z, batch, specs, mode=mode, anchor_indices=anchors, scales=scales,
-                               temperature=TEMPERATURE, metadata_temperature=metadata_temperature,
-                               time_offset=time_offset, time_sigma=time_sigma,
-                               allow_full_recording_scales=scope == 'full')
+        result = objective(z, batch, specs, mode=mode, anchor_indices=anchors, scales=scales,
+                           temperature=TEMPERATURE, metadata_temperature=metadata_temperature,
+                           time_offset=time_offset, time_sigma=time_sigma,
+                           allow_full_recording_scales=scope == 'full')
         optimizer.zero_grad(set_to_none=True)
         result.loss.backward()
         optimizer.step()

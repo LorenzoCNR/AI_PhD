@@ -33,16 +33,19 @@ def save_figure(fig, target):
     plt.close(fig)
 
 
-def draw_soft(panels, rat, target, is_3d):
+def draw_soft(panels, rat, target, is_3d, *, heading=None):
+    if heading is None:
+        heading = 'Figure 1D' if is_3d else 'Extended Data Figure 3'
+    wide_gutters = heading == 'Extended Data Figure 3'
     columns = 2
     rows = math.ceil(len(panels) / columns)
-    fig = plt.figure(figsize=(14, 7 if rows == 1 else 11), facecolor='white')
-    if rat == 'achilles' and is_3d and rows == 2:
+    fig = plt.figure(figsize=(15 if wide_gutters else 14, 7 if rows == 1 else 11), facecolor='white')
+    if is_3d and rows == 2:
         grid = fig.add_gridspec(rows, columns, left=.13, right=.82, top=.89, bottom=.11,
-                                wspace=.20, hspace=.17)
+                                wspace=.30 if wide_gutters else .20, hspace=.24 if wide_gutters else .17)
     else:
         grid = fig.add_gridspec(rows, columns, left=.16, right=.78, top=.80 if rows == 1 else .87, bottom=.18,
-                                wspace=.25, hspace=.38)
+                                wspace=.40 if wide_gutters else .25, hspace=.38)
     norm = Normalize(0, 1.6)
     for i, panel in enumerate(panels):
         ax = fig.add_subplot(grid[i // columns, i % columns], projection='3d' if is_3d else None)
@@ -61,6 +64,7 @@ def draw_soft(panels, rat, target, is_3d):
             ax.set_zlabel('Latent 3', labelpad=-4)
             ax.view_init(elev=22, azim=38)
             ax.set_box_aspect((1,1,1))
+            existing.hide_3d_grid(ax)
         for axis in (ax.xaxis, ax.yaxis, *([ax.zaxis] if is_3d else [])):
             axis.set_major_locator(MaxNLocator(4))
         ax.tick_params(labelsize=8, pad=0)
@@ -70,7 +74,7 @@ def draw_soft(panels, rat, target, is_3d):
         bar.ax.yaxis.set_ticks_position('left' if label == 'Left' else 'right')
         bar.ax.tick_params(labelsize=8, pad=2)
         fig.text(x+.007,.21,label,ha='center',fontsize=9)
-    fig.suptitle(f"{rat.capitalize()} — {'Figure 1D' if is_3d else 'Extended Data Figure 3'} — Soft",fontsize=13,y=.98)
+    fig.suptitle(f'{rat.capitalize()} — {heading} — Soft', fontsize=13, y=.98)
     save_figure(fig,target)
 
 
@@ -82,12 +86,15 @@ def soft_panels(rat, arm, raw, campaign):
         raise RuntimeError(f'Unavailable behavior fit: {rat} {behavior_records}')
     if arm=='full':
         panels, records = [], []
-        if rat=='achilles':
-            for arch,label in (('cnn','CNN'),('transformer','Transformer')):
-                folder=ROOT/'results/time_soft/achilles'/f'full_{arch}_seed_42'
+        encoders = [('cnn', 'CNN'), ('transformer', 'Transformer')]
+        recordings = [ROOT / 'results/time_soft' / rat / f'full_{arch}_seed_42'
+                      for arch, _ in encoders]
+        if rat == 'achilles' or all((folder / 'manifest.json').exists() for folder in recordings):
+            for (_, label), folder in zip(encoders, recordings, strict=True):
                 manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
                 path=folder/'full_embedding.npz'
-                if manifest['updates']!=10000 or manifest['config']['mode']!='time_soft':
+                if (manifest['rat'] != rat or manifest['scope'] != 'full'
+                        or manifest['updates'] != 10000 or manifest['config']['mode'] != 'time_soft'):
                     raise ValueError(f'Unexpected fit: {folder}')
                 if source.sha256(path)!=manifest['artifacts'][path.name]:
                     raise ValueError(f'Embedding checksum mismatch: {path}')
@@ -135,6 +142,27 @@ def soft_panels(rat, arm, raw, campaign):
     return panels,records
 
 
+def render_ext3_full_soft(rats):
+    campaign = json.loads((source.source.SOFT / 'CAMPAIGN_STATE.json').read_text(encoding='utf-8'))
+    delivery = ROOT / 'results/risultati_finali_definitivi/ratti/figura_X3/soft/full'
+    audit = ROOT / 'audits/fig1d_ext3_layout_2026-11-26.json'
+    provenance = json.loads(audit.read_text(encoding='utf-8')) if audit.exists() else {}
+    for rat in rats:
+        raw = np.asarray(joblib.load(ROOT / 'data/rat_hippocampus' / f'{rat}.jl')['position'], dtype=np.float32)
+        panels, records = soft_panels(rat, 'full', raw, campaign)
+        if len(panels) != 4:
+            raise RuntimeError(f'Both full-recording Time fits are required for {rat}')
+        delivered = delivery / ('Achille' if rat == 'achilles' else rat.capitalize())
+        draw_soft(panels, rat, delivered, True, heading='Extended Data Figure 3')
+        provenance.setdefault(rat, {})['soft_full_delivery'] = {
+            'panels': records,
+            'outputs': [str(delivered.with_suffix(ext).relative_to(ROOT)) for ext in ('.png', '.pdf')],
+        }
+        print(f'{rat}: Ext3 Soft complete figure replaced', flush=True)
+    audit.parent.mkdir(parents=True, exist_ok=True)
+    audit.write_text(json.dumps(provenance, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
 def main(rats=RATS):
     existing.save = save_figure
     campaign=json.loads((source.source.SOFT/'CAMPAIGN_STATE.json').read_text(encoding='utf-8'))
@@ -155,7 +183,7 @@ def main(rats=RATS):
             existing.plot(selected,rat,dest,is_3d=True,paper=True)
             paper_outputs.append(dest)
         dest=BASE/'figure_ext3/metodi_paper'/rat.capitalize()
-        existing.plot(selected,rat,dest,is_3d=False,paper=True)
+        existing.plot(selected,rat,dest,is_3d=True,paper=True,heading='Extended Data Figure 3')
         paper_outputs.append(dest)
         provenance[rat]={'paper':chosen,'paper_outputs':[str(p.relative_to(ROOT)) for p in paper_outputs]}
         for arm in ('full','ridotto'):
@@ -166,7 +194,7 @@ def main(rats=RATS):
                 draw_soft(panels,rat,dest,True)
                 targets.append(dest)
             dest=BASE/'figure_ext3/soft'/arm/rat.capitalize()
-            draw_soft(panels,rat,dest,False)
+            draw_soft(panels,rat,dest,True,heading='Extended Data Figure 3')
             targets.append(dest)
             provenance[rat][f'soft_{arm}']={'panels':records,'outputs':[str(p.relative_to(ROOT)) for p in targets]}
         print(f'{rat}: completed',flush=True)
@@ -177,5 +205,9 @@ def main(rats=RATS):
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--rats', nargs='+', choices=RATS, default=list(RATS))
+    parser.add_argument('--ext3-soft-full', action='store_true')
     args=parser.parse_args()
-    main(args.rats)
+    if args.ext3_soft_full:
+        render_ext3_full_soft(args.rats)
+    else:
+        main(args.rats)
