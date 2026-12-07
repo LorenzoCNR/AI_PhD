@@ -1,0 +1,157 @@
+method,rat,peer,mean_r2_percent
+CEBRA behavior (position + direction),achilles,buddy,92.99235116021516
+CEBRA behavior (position + direction),achilles,cicero,79.47219535642824
+CEBRA behavior (position + direction),achilles,gatsby,87.81221507795112
+CEBRA behavior (position + direction),buddy,achilles,92.22498175240834
+CEBRA behavior (position + direction),buddy,cicero,81.23373616912237
+CEBRA behavior (position + direction),buddy,gatsby,89.7476232906094
+CEBRA behavior (position + direction),cicero,achilles,76.70321881695615
+CEBRA behavior (position + direction),cicero,buddy,77.21032788890493
+CEBRA behavior (position + direction),cicero,gatsby,86.53914028919668
+CEBRA behavior (position + direction),gatsby,achilles,84.12801001755741
+CEBRA behavior (position + direction),gatsby,buddy,87.27002956434885
+CEBRA behavior (position + direction),gatsby,cicero,86.68720003297216
+CEBRA time,achilles,buddy,73.80296737211492
+CEBRA time,achilles,cicero,69.52582572339442
+CEBRA time,achilles,gatsby,87.22063743549437
+CEBRA time,buddy,achilles,77.78152101094001
+CEBRA time,buddy,cicero,61.31786674351191
+CEBRA time,buddy,gatsby,74.55105807927846
+CEBRA time,cicero,achilles,75.57404797467828
+CEBRA time,cicero,buddy,65.87809630421012
+CEBRA time,cicero,gatsby,75.95581329110279
+CEBRA time,gatsby,achilles,92.43972424543824
+CEBRA time,gatsby,buddy,72.10936049934357
+CEBRA time,gatsby,cicero,71.5481144925453
+CEBRA time + position + direction,achilles,buddy,93.92715849780669
+CEBRA time + position + direction,achilles,cicero,83.59102545147181
+CEBRA time + position + direction,achilles,gatsby,89.13583304124121
+CEBRA time + position + direction,buddy,achilles,93.1619208030033
+CEBRA time + position + direction,buddy,cicero,83.60727713018838
+CEBRA time + position + direction,buddy,gatsby,90.4559014537576
+CEBRA time + position + direction,cicero,achilles,81.40892959423297
+CEBRA time + position + direction,cicero,buddy,81.60845395015328
+CEBRA time + position + direction,cicero,gatsby,86.8147873878371
+CEBRA time + position + direction,gatsby,achilles,81.77621423704792
+CEBRA time + position + direction,gatsby,buddy,85.46003187834879
+CEBRA time + position + direction,gatsby,cicero,84.57659928910873
+PCA,achilles,buddy,36.084917863695495
+PCA,achilles,cicero,40.551747070933786
+PCA,achilles,gatsby,49.84503367740151
+PCA,buddy,achilles,24.15682196743
+PCA,buddy,cicero,8.392211429051137
+PCA,buddy,gatsby,44.660591631843765
+PCA,cicero,achilles,41.93079732092484
+PCA,cicero,buddy,8.57728817860908
+PCA,cicero,gatsby,17.011179700829768
+PCA,gatsby,achilles,47.81774956878404
+PCA,gatsby,buddy,51.3529651787882
+PCA,gatsby,cicero,18.353757003514477
+Soft cnn direction_position,achilles,buddy,97.98534467571272
+Soft cnn direction_position,achilles,cicero,91.0821182780071
+Soft cnn direction_position,achilles,gatsby,98.34653840881138
+Soft cnn direction_position,buddy,achilles,96.22093666367168
+Soft cnn direction_position,buddy,cicero,90.29420166451284
+Soft cnn direction_position,buddy,gatsby,96.32135290214823
+Soft cnn direction_position,cicero,achilles,82.2966407222463
+Soft cnn direction_position,cicero,buddy,88.82222411287908
+Soft cnn direction_position,cicero,gatsby,87.26207181992858
+Soft cnn direction_position,gatsby,achilles,97.47657141400016
+Soft cnn direction_position,gatsby,buddy,97.52046553623086
+Soft cnn direction_position,gatsby,cicero,91.41428032962315
+Soft transformer direction_position,achilles,buddy,98.97025335008702
+Soft transformer direction_position,achilles,cicero,97.42392294045314
+Soft transformer direction_position,achilles,gatsby,96.88008072448235
+Soft transformer direction_position,buddy,achilles,98.5636374304662
+Soft transformer direction_position,buddy,cicero,97.08278246146853
+Soft transformer direction_position,buddy,gatsby,98.26442284836332
+Soft transformer direction_position,cicero,achilles,94.11476560142508
+Soft transformer direction_position,cicero,buddy,94.65623585510136
+Soft transformer direction_position,cicero,gatsby,90.13188771488232
+Soft transformer direction_position,gatsby,achilles,96.36694946949284
+Soft transformer direction_position,gatsby,buddy,98.57347404653602
+Soft transformer direction_position,gatsby,cicero,95.7631093228164
+UMAP,achilles,buddy,50.18632217965423
+UMAP,achilles,cicero,39.72851850970088
+UMAP,achilles,gatsby,53.41219554549757
+UMAP,buddy,achilles,46.44137097167533
+UMAP,buddy,cicero,18.488675821759337
+UMAP,buddy,gatsby,30.07927492724093
+UMAP,cicero,achilles,33.434293525787155
+UMAP,cicero,buddy,17.81605345202837
+UMAP,cicero,gatsby,38.98680025709494
+UMAP,gatsby,achilles,53.19413380328771
+UMAP,gatsby,buddy,35.05330832905308
+UMAP,gatsby,cicero,41.408855952019096
+conv-piVAE q(z|x),achilles,buddy,69.05947673477522
+conv-piVAE q(z|x),achilles,cicero,36.57366925506456
+conv-piVAE q(z|x),achilles,gatsby,64.61310099104716
+conv-piVAE q(z|x),buddy,achilles,68.90507597113974
+conv-piVAE q(z|x),buddy,cicero,23.50890600426263
+conv-piVAE q(z|x),buddy,gatsby,57.81306908028381
+conv-piVAE q(z|x),cicero,achilles,34.979610083543534
+conv-piVAE q(z|x),cicero,buddy,23.782313160574077
+conv-piVAE q(z|x),cicero,gatsby,30.97438799240233
+conv-piVAE q(z|x),gatsby,achilles,66.22307344189389
+conv-piVAE q(z|x),gatsby,buddy,61.938500407243104
+conv-piVAE q(z|x),gatsby,cicero,36.07481499398857
+t-SNE,achilles,buddy,49.46390459917879
+t-SNE,achilles,cicero,32.95956999809487
+t-SNE,achilles,gatsby,59.18358227977344
+t-SNE,buddy,achilles,46.96992092191058
+t-SNE,buddy,cicero,19.82335806544674
+t-SNE,buddy,gatsby,26.47436963015976
+t-SNE,cicero,achilles,26.961655289075694
+t-SNE,cicero,buddy,18.44957915061044
+t-SNE,cicero,gatsby,27.85322402534181
+t-SNE,gatsby,achilles,54.56069027757119
+t-SNE,gatsby,buddy,31.93243751672569
+t-SNE,gatsby,cicero,29.08379795080828
+Soft cnn Time + Position + Direction sampling ridotto,achilles,buddy,90.62344683721814
+Soft cnn Time + Position + Direction sampling ridotto,achilles,cicero,82.48840909819889
+Soft cnn Time + Position + Direction sampling ridotto,achilles,gatsby,84.90403791878319
+Soft cnn Time + Position + Direction sampling ridotto,buddy,achilles,88.12104637113192
+Soft cnn Time + Position + Direction sampling ridotto,buddy,cicero,83.78215236969884
+Soft cnn Time + Position + Direction sampling ridotto,buddy,gatsby,87.2257783771471
+Soft cnn Time + Position + Direction sampling ridotto,cicero,achilles,82.67006561014486
+Soft cnn Time + Position + Direction sampling ridotto,cicero,buddy,86.21783831878336
+Soft cnn Time + Position + Direction sampling ridotto,cicero,gatsby,79.27113551658313
+Soft cnn Time + Position + Direction sampling ridotto,gatsby,achilles,88.06148248464747
+Soft cnn Time + Position + Direction sampling ridotto,gatsby,buddy,91.44973720357376
+Soft cnn Time + Position + Direction sampling ridotto,gatsby,cicero,82.68259825216556
+Soft cnn Time sampling ridotto,achilles,buddy,75.43643751936541
+Soft cnn Time sampling ridotto,achilles,cicero,64.76351699044032
+Soft cnn Time sampling ridotto,achilles,gatsby,75.62926850439572
+Soft cnn Time sampling ridotto,buddy,achilles,81.15359698848312
+Soft cnn Time sampling ridotto,buddy,cicero,67.32707724046682
+Soft cnn Time sampling ridotto,buddy,gatsby,75.122005623482
+Soft cnn Time sampling ridotto,cicero,achilles,70.3835911542076
+Soft cnn Time sampling ridotto,cicero,buddy,70.0254774747489
+Soft cnn Time sampling ridotto,cicero,gatsby,68.81702418640505
+Soft cnn Time sampling ridotto,gatsby,achilles,82.63755854702826
+Soft cnn Time sampling ridotto,gatsby,buddy,75.84035439947928
+Soft cnn Time sampling ridotto,gatsby,cicero,68.165861815452
+Soft transformer Time + Position + Direction sampling ridotto,achilles,buddy,94.37562759526595
+Soft transformer Time + Position + Direction sampling ridotto,achilles,cicero,84.5587069847203
+Soft transformer Time + Position + Direction sampling ridotto,achilles,gatsby,79.04384749689861
+Soft transformer Time + Position + Direction sampling ridotto,buddy,achilles,89.82987648332063
+Soft transformer Time + Position + Direction sampling ridotto,buddy,cicero,84.00651904391503
+Soft transformer Time + Position + Direction sampling ridotto,buddy,gatsby,80.30415073338555
+Soft transformer Time + Position + Direction sampling ridotto,cicero,achilles,89.81614848333052
+Soft transformer Time + Position + Direction sampling ridotto,cicero,buddy,93.70714968646593
+Soft transformer Time + Position + Direction sampling ridotto,cicero,gatsby,78.32963589031014
+Soft transformer Time + Position + Direction sampling ridotto,gatsby,achilles,89.79903621371356
+Soft transformer Time + Position + Direction sampling ridotto,gatsby,buddy,95.37151239891362
+Soft transformer Time + Position + Direction sampling ridotto,gatsby,cicero,84.86814516009919
+Soft transformer Time sampling ridotto,achilles,buddy,79.65064183042021
+Soft transformer Time sampling ridotto,achilles,cicero,65.92763913537868
+Soft transformer Time sampling ridotto,achilles,gatsby,73.20174088501076
+Soft transformer Time sampling ridotto,buddy,achilles,77.6571463320737
+Soft transformer Time sampling ridotto,buddy,cicero,70.04972849310015
+Soft transformer Time sampling ridotto,buddy,gatsby,78.61655943317461
+Soft transformer Time sampling ridotto,cicero,achilles,69.81112768107133
+Soft transformer Time sampling ridotto,cicero,buddy,79.48740174563211
+Soft transformer Time sampling ridotto,cicero,gatsby,70.97056832195452
+Soft transformer Time sampling ridotto,gatsby,achilles,78.07933021915645
+Soft transformer Time sampling ridotto,gatsby,buddy,85.98855040318938
+Soft transformer Time sampling ridotto,gatsby,cicero,69.49367381419493
