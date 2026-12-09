@@ -34,3 +34,11 @@ Checkpoint e metriche restano nelle cartelle delle campagne. La 1E e l'Ext4 usan
 ## Scimmia — confronto sul supporto comune
 
 - [Audit Figura 3 ed EXT8 e tracce TEST](figura_3/verifica_e_tracce/REPORT_SCIMMIA.md).
+
+## Macaque — campagna finale
+
+- [Audit, risultati, diagnostiche e indice delle figure](figura_3/campagna_finale/REPORT_MACAQUE_FINAL.md).
+- [Traiettorie Time con inizio, fine e direzione](figura_3/campagna_finale/TRAJECTORIES_TIME_100MS.pdf).
+- [Traiettorie Behavior con inizio, fine e direzione](figura_3/campagna_finale/TRAJECTORIES_BEHAVIOR_POSITION.pdf).
+- [Manifold e traiettorie osservate](figura_3/campagna_finale/MANIFOLDS_DIRECTION_TIME_100MS.pdf).
+- [Visualizzazione dinamica sincronizzata](figura_3/campagna_finale/LATENT_SYNC.mp4) e [versione interattiva](figura_3/campagna_finale/LATENT_SYNC.html).

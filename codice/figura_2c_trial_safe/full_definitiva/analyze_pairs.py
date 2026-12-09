@@ -301,8 +301,8 @@ def consistency_matrices(inter):
     inter=inter.loc[~inter.method.eq('conv-piVAE q(z|x,u)')]
     grouped=inter.groupby(['method','rat','peer_rat'],as_index=False).value.mean()
     export(grouped,'FIGURE_1E_MATRIX.csv')
-    for category,view in [('references',grouped[~grouped.method.str.contains(r'\|')]),
-                          ('soft',grouped[grouped.method.str.contains(r'\|')])]:
+    for category,view in [('references',grouped[~grouped.method.str.startswith('Soft')]),
+                          ('soft',grouped[grouped.method.str.startswith('Soft') & ~grouped.method.str.contains('Reduced')])]:
         methods=list(view.method.unique())
         fig,axes=plt.subplots((len(methods)+3)//4,4,figsize=(13,3.2*((len(methods)+3)//4)),
             squeeze=False,layout='constrained')
@@ -310,7 +310,8 @@ def consistency_matrices(inter):
             mat=view[view.method==method].pivot(index='rat',columns='peer_rat',values='value').reindex(
                 index=reduced.RATS,columns=reduced.RATS)*100
             image=ax.imshow(mat.to_numpy(),vmin=0,vmax=100,cmap='viridis')
-            ax.set(xticks=range(4),yticks=range(4),xticklabels=reduced.RATS,yticklabels=reduced.RATS,title=method)
+            ax.set(xticks=range(4),yticks=range(4),xticklabels=reduced.RATS,yticklabels=reduced.RATS,title=method.replace(' (legacy windows)', '').replace(' | Full', ''))
+            ax.title.set_fontsize(9)
             ax.tick_params(labelsize=8,axis='x',labelrotation=25)
             for i,j in itertools.product(range(4),repeat=2):
                 v=mat.iat[i,j]
@@ -333,7 +334,7 @@ def points_panel(groups,labels,rat,stem):
                 jitter=np.random.default_rng(42+i).uniform(-.14,.14,len(vals))
                 ax.scatter(vals,i+jitter,s=15,facecolors='none',edgecolors='#6a7077',linewidths=.65)
                 ax.scatter(np.median(vals),i,marker='|',s=130,color='#e88525')
-        ax.set(xlabel=label,yticks=range(len(ordering)),yticklabels=ordering,ylim=(len(ordering)-.5,-.5))
+        ax.set(xlabel=label,yticks=range(len(ordering)),yticklabels=[m.replace(' (legacy windows)', '').replace(' | Full', '') for m in ordering],ylim=(len(ordering)-.5,-.5))
         ax.grid(axis='x',alpha=.2)
     for tick in np.atleast_1d(axes)[0].get_yticklabels():
         if tick.get_text().startswith('Soft'):

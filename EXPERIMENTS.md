@@ -69,3 +69,9 @@ To review the frozen fits or regenerate the official TEST outputs, use the exist
 python -m user_soft.uea_cross_domain_review --root results/ai_time_series_benchmarks/uwave_heartbeat_pilot
 python -m user_soft.uea_cross_domain_test
 ```
+
+## Final macaque campaign
+
+The local output and scientific audit are in `results/figura_3/campagna_finale/REPORT_MACAQUE_FINAL.md`; `FIT_INVENTORY.csv` records the source manifests and frozen artifacts. This campaign added only the five missing seed-46 Time fits. The behavioral legacy window policy and the row-level ED8e shuffle must be reported with the comparisons; the report explains both. Large data, checkpoints and generated results remain local under the existing Git exclusions.
+
+With the `cebra` environment activated, use `python -m user_soft.macaque_final_audit`, `python -m user_soft.macaque_final_consistency`, `python -m user_soft.macaque_final_diagnostics`, `python -m user_soft.macaque_final_timecourse`, `python -m user_soft.macaque_final_time_geometry`, `python -m user_soft.macaque_final_plots`, `python -m user_soft.macaque_final_visuals --no-animation`, `python -m user_soft.macaque_final_animation`, `python -m user_soft.macaque_final_more_plots`, and `python -m user_soft.macaque_final_report` to reconstruct derived outputs from the existing frozen inputs. The seed-46 fit runner is `python -m user_soft.macaque_final_seed46 --train`; do not launch it when only regenerating figures.
