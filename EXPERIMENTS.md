@@ -4,6 +4,8 @@ Paths in code font are relative to the project root. Datasets, fit outputs, chec
 
 ## Rats
 
+The local `results/stime_condivise_1e_ext4_2d/thesis_completion/` directory contains the rat dataset and split tables and the recovered Position + Direction histories. Generate them in the cebra environment with `python -m codice.figura_2c_trial_safe.rat_thesis_recovery`. Its `REPORT.md` tracks unfinished factorial and gradient work. The separate `factorial_estimators.py` module contains preliminary fixed-pool estimator definitions.
+
 | Experiment | Code or protocol | Local results and provenance |
 |---|---|---|
 | Figure 1D and Extended Data 3 | [Rat recording and manifold runners](cebra_replica/README.md) | `results/risultati_finali_definitivi/INDICE.md` lists the full-recording figures for Achilles, Buddy, Cicero and Gatsby, including Soft Full and Reduced. |
