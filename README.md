@@ -2,6 +2,8 @@
 
 This repository contains the project-specific code and protocol for reproducing selected rat and monkey experiments from the CEBRA paper. The [figure gallery](results/PAPER_FIGURE_DELIVERY/README.md) contains selected PNGs.
 
+The [experiment index](EXPERIMENTS.md) maps the latest rat, monkey and UEA experiments to their code, local result directories and provenance files. It also identifies which evaluations can be regenerated from frozen artifacts.
+
 ## What belongs in Git
 
 - `cebra_replica/`: project runners, embedding export, scoring, plotting, and the rat/monkey stage guides.

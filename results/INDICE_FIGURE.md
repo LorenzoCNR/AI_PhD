@@ -1,6 +1,7 @@
 # Figure — indice corrente
 
 Per i PNG selezionati su GitHub aprire la [galleria](PAPER_FIGURE_DELIVERY/README.md).
+Per i runner, i manifest di provenienza e la posizione degli artefatti locali consultare l'[indice degli esperimenti](../EXPERIMENTS.md).
 
 | Pannello | Percorso nella copia locale |
 |---|---|
@@ -16,3 +17,20 @@ Per i PNG selezionati su GitHub aprire la [galleria](PAPER_FIGURE_DELIVERY/READM
 | Tabelle 2D/Ext4 | `stime_condivise_1e_ext4_2d/tabelle_presentazione/Tabelle_Figura_2D_Ext4.html` |
 
 Checkpoint e metriche restano nelle cartelle delle campagne. La 1E e l'Ext4 usano la consistenza sul TRAIN, la 2D il decoding sui trial TEST.
+
+## Campagna Full definitiva dei ratti
+
+- [Protocollo, stato e confronti Full vs Reduced](stime_condivise_1e_ext4_2d/full_definitiva/REPORT.md). Le nuove tavole quantitative 1E, 2D ed EXT4 sono complete e disponibili in `stime_condivise_1e_ext4_2d/full_definitiva/plots/`. Le tavole storiche restano disponibili ai percorsi sopra.
+- [Figure 1D ed EXT3, consegna full-recording](risultati_finali_definitivi/ratti/). Queste visualizzazioni usano fit sull’intera registrazione.
+- [Achilles, temperatura ed EXT2](stime_condivise_1e_ext4_2d/full_definitiva/extended_data_2/).
+- [Ricognizione topologica per Figura 2E–2G ed EXT6](stime_condivise_1e_ext4_2d/full_definitiva/TOPOLOGIA_2E_2G_EXT6.md).
+
+## Analisi aggiuntive dei ratti
+
+- [Tracce TEST della Figura 2D](stime_condivise_1e_ext4_2d/full_definitiva/followup_rats/trajectories/).
+- [Persistenza e coordinate circolari](stime_condivise_1e_ext4_2d/full_definitiva/followup_rats/topology/).
+- [Sintesi, provenienza e confronto con la scimmia](stime_condivise_1e_ext4_2d/full_definitiva/followup_rats/REPORT.md).
+
+## Scimmia — confronto sul supporto comune
+
+- [Audit Figura 3 ed EXT8 e tracce TEST](figura_3/verifica_e_tracce/REPORT_SCIMMIA.md).
